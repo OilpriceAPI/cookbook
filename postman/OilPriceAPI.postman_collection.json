@@ -1,0 +1,251 @@
+{
+  "info": {
+    "_postman_id": "a7f2b401-6c8e-4d12-9a91-4f3b9e2d8c10",
+    "name": "OilPriceAPI — Energy Prices, Curves, Spreads & Constraints",
+    "description": "Official Postman Collection for OilPriceAPI (https://api.oilpriceapi.com). Start immediately with the keyless Demo folder (no API key required), then set `api_key` in the OilPriceAPI environment to unlock Energy Constraints, Crack & Basis Spreads, Futures Curves, Well Permits, and Marine Bunker Fuels.\n\nDocs: https://docs.oilpriceapi.com\nOpenAPI: https://api.oilpriceapi.com/.well-known/openapi.json\nHosted MCP: https://mcp.oilpriceapi.com/mcp",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      { "key": "key", "value": "Authorization", "type": "string" },
+      { "key": "value", "value": "Token {{api_key}}", "type": "string" },
+      { "key": "in", "value": "header", "type": "string" }
+    ]
+  },
+  "variable": [
+    { "key": "base_url", "value": "https://api.oilpriceapi.com" },
+    { "key": "api_key", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Keyless Demo (No API Key Required)",
+      "item": [
+        {
+          "name": "Latest Demo Benchmark Prices",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/demo/prices",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "demo", "prices"]
+            },
+            "description": "Keyless latest prices for demo benchmarks (Brent, WTI, Henry Hub, Diesel, Gasoline, Heating Oil, etc.)."
+          }
+        },
+        {
+          "name": "Public Commodity Catalog",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/demo/commodities",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "demo", "commodities"]
+            },
+            "description": "Keyless discovery of OilPriceAPI commodity codes grouped by category."
+          }
+        },
+        {
+          "name": "Service Health Status",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/status",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Prices & Point-in-Time History",
+      "item": [
+        {
+          "name": "Latest Price by Code (e.g. Waha Natural Gas)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/prices/latest?by_code=NATURAL_GAS_WAHA",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "prices", "latest"],
+              "query": [{ "key": "by_code", "value": "NATURAL_GAS_WAHA" }]
+            }
+          }
+        },
+        {
+          "name": "Past Month Daily History (WTI)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/prices/past_month?by_code=WTI_USD&interval=1d",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "prices", "past_month"],
+              "query": [
+                { "key": "by_code", "value": "WTI_USD" },
+                { "key": "interval", "value": "1d" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ISO Date Range History (by_period)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/prices?by_code=BRENT_CRUDE_USD&by_period[from]=2026-10-01&by_period[to]=2026-10-31",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "prices"],
+              "query": [
+                { "key": "by_code", "value": "BRENT_CRUDE_USD" },
+                { "key": "by_period[from]", "value": "2026-10-01" },
+                { "key": "by_period[to]", "value": "2026-10-31" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Energy Supply Constraints",
+      "item": [
+        {
+          "name": "List Supply Constraint Monitors (All Plans)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/constraints/monitors?region=north_america",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "constraints", "monitors"],
+              "query": [{ "key": "region", "value": "north_america" }]
+            }
+          }
+        },
+        {
+          "name": "U.S. National Constraints Index (Beta)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/constraints/us",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "constraints", "us"]
+            }
+          }
+        },
+        {
+          "name": "PADD 3 (Gulf Coast) Constraints Index (Beta)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/constraints/padd/3",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "constraints", "padd", "3"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Spreads & Futures Curves",
+      "item": [
+        {
+          "name": "Diesel Crack Spread with benchmark_basis",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/spreads/crack?type=diesel&crude=WTI_SPOT_USD",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "spreads", "crack"],
+              "query": [
+                { "key": "type", "value": "diesel" },
+                { "key": "crude", "value": "WTI_SPOT_USD" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Brent Futures Forward Curve",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/futures/brent/curve",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "futures", "brent", "curve"]
+            }
+          }
+        },
+        {
+          "name": "Continuous Brent Futures History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/futures/continuous/brent/historical",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "futures", "continuous", "brent", "historical"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Marine Fuels, Drilling & Well Permits",
+      "item": [
+        {
+          "name": "Marine Bunker Fuels Latest",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/prices/marine-fuels/latest",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "prices", "marine-fuels", "latest"]
+            }
+          }
+        },
+        {
+          "name": "Well Permits Preview (Texas)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/ei/well-permits/preview?state=TX&days=30",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "ei", "well-permits", "preview"],
+              "query": [
+                { "key": "state", "value": "TX" },
+                { "key": "days", "value": "30" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Latest Drilling & Rig Counts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/drilling/latest",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "drilling", "latest"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
