@@ -19,10 +19,17 @@ Machine-readable index: [`recipes.json`](recipes.json) · Agent spec:
 
 ## Using an AI agent? Start here
 
-`npx oilpriceapi-mcp` gives Claude, Cursor, and any MCP client **36 tools**
-over the same data — point-in-time history, gas hubs, futures curves — with
-each tool's plan requirement stated in its schema. Recipe 09 shows both the
-MCP config and a framework-free tool function for OpenAI/LangChain agents.
+- **Zero-install hosted MCP (Streamable HTTP):** Connect Claude, ChatGPT,
+  Cursor, LangChain, or PydanticAI directly to `https://mcp.oilpriceapi.com/mcp`
+  (keyless demo works without signup).
+- **Local stdio MCP:** `npx -y oilpriceapi-mcp --scope read` exposes the broader
+  read-only tool surface over the same data — point-in-time history, gas hubs,
+  futures curves, spreads, well permits, and alerts.
+- **Framework starters:** See [`integrations/agents/`](integrations/agents/) for
+  drop-in **LangChain**, **PydanticAI**, **CrewAI**, and **LlamaIndex** examples,
+  [`integrations/quantconnect/`](integrations/quantconnect/) for a
+  **QuantConnect LEAN** custom data loader, and [`postman/`](postman/) for an
+  importable **Postman v2.1 collection**.
 
 ## Recipes, grouped by job
 
@@ -73,6 +80,13 @@ Already pulling one benchmark on a schedule? These are the natural next calls.
 | #  | Recipe | Key |
 | -- | ------ | --- |
 | 16 | [Weekly fuel surcharge](recipes/16_fuel_surcharge.py) — your schedule against the DOE (EIA) weekly diesel index, `DIESEL_RETAIL_USD` or a region | [free key](https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4) |
+
+**Monitor supply constraints & spreads**
+
+| #  | Recipe | Key |
+| -- | ------ | --- |
+| 17 | [Energy supply constraints](recipes/17_energy_supply_constraints.py) — list all public-agency constraint monitors (`/v1/constraints/monitors`) and read U.S./PADD indices (`/v1/constraints/us`, `/padd/3`) | free+ / Starter+ beta |
+| 18 | [Crack spreads with spot vs. futures basis](recipes/18_crack_spread_benchmark_basis.py) — inspect `benchmark_basis` (`physical_spot` vs. `futures`) on current and historical crack spreads | paid plans |
 
 ## Sample output (verified 2026-08-10)
 
