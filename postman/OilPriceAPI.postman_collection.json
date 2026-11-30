@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a7f2b401-6c8e-4d12-9a91-4f3b9e2d8c10",
     "name": "OilPriceAPI — Energy Prices, Curves, Spreads & Constraints",
-    "description": "Official Postman Collection for OilPriceAPI (https://api.oilpriceapi.com). Start immediately with the keyless Demo folder (no API key required), then set `api_key` in the OilPriceAPI environment to unlock Energy Constraints, Crack & Basis Spreads, Futures Curves, Well Permits, and Marine Bunker Fuels.\n\nDocs: https://docs.oilpriceapi.com\nOpenAPI: https://api.oilpriceapi.com/.well-known/openapi.json\nHosted MCP: https://mcp.oilpriceapi.com/mcp",
+    "description": "Official Postman Collection for OilPriceAPI (https://api.oilpriceapi.com). Start immediately with the keyless Demo folder (no API key required), then set `api_key` in the OilPriceAPI environment for the endpoints included in your plan.\n\nDocs: https://docs.oilpriceapi.com\nOpenAPI: https://api.oilpriceapi.com/.well-known/openapi.json\nHosted MCP: https://mcp.oilpriceapi.com/mcp",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "auth": {
@@ -173,6 +173,33 @@
                 { "key": "type", "value": "diesel" },
                 { "key": "crude", "value": "WTI_SPOT_USD" }
               ]
+            }
+          }
+        },
+        {
+          "name": "Waha minus Henry Hub spot basis",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Returns the Waha / Henry Hub spot basis', function () {",
+                "  pm.response.to.have.status(200);",
+                "  const data = pm.response.json().data;",
+                "  pm.expect(data.pair).to.equal('WAHA_HH');",
+                "  pm.expect(data.value).to.be.a('number');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": {
+              "raw": "{{base_url}}/v1/spreads/basis?pair=WAHA_HH",
+              "host": ["{{base_url}}"],
+              "path": ["v1", "spreads", "basis"],
+              "query": [{ "key": "pair", "value": "WAHA_HH" }]
             }
           }
         },
