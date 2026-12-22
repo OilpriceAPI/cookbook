@@ -33,6 +33,8 @@ Real output, run 2026-11-10 01:26 UTC (default schedule: base 1.25, 0.05/step, 1
     2026-10-12    6.179  -0.020    98.00%  98.00% ok
     /v1/prices/latest DIESEL_RETAIL_USD: 6.292 gallon (source eia_api, week 2026-11-02)
 
+Benchmark guide: https://www.oilpriceapi.com/benchmarks/fuel-surcharge-diesel-api
+Fuel surcharge API overview: https://www.oilpriceapi.com/fuel-surcharge-api
 Free key: https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4
 """
 

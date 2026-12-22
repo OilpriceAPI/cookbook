@@ -19,6 +19,9 @@ Machine-readable index: [`recipes.json`](recipes.json) · Agent spec:
 
 ## Using an AI agent? Start here
 
+- **MCP overview & client setup:** [oilpriceapi.com/mcp](https://www.oilpriceapi.com/mcp) —
+  full guide for connecting Claude, ChatGPT, Cursor, Windsurf, LangChain, and
+  PydanticAI.
 - **Zero-install hosted MCP (Streamable HTTP):** Connect Claude, ChatGPT,
   Cursor, LangChain, or PydanticAI directly to `https://mcp.oilpriceapi.com/mcp`
   (keyless demo works without signup).
@@ -75,11 +78,12 @@ Already pulling one benchmark on a schedule? These are the natural next calls.
 | 14 | [Webhook receiver that verifies signatures](recipes/14_webhook_receiver.py) — HMAC-SHA256 over the raw body and timestamp, replay window, retry de-duplication | $49+ ([sign up](https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4)) |
 | 15 | [Price alert to your webhook](recipes/15_alert_to_webhook.py) — register the endpoint for `alert.triggered`, create the alert, test it | $49+ ([sign up](https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4)) |
 
-**Run a fleet**
+**Run a fleet or aviation desk**
 
 | #  | Recipe | Key |
 | -- | ------ | --- |
-| 16 | [Weekly fuel surcharge](recipes/16_fuel_surcharge.py) — your schedule against the DOE (EIA) weekly diesel index, `DIESEL_RETAIL_USD` or a region | [free key](https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4) |
+| 16 | [Weekly fuel surcharge](recipes/16_fuel_surcharge.py) — your schedule against the DOE (EIA) weekly diesel index, `DIESEL_RETAIL_USD` or a region ([diesel surcharge benchmark](https://www.oilpriceapi.com/benchmarks/fuel-surcharge-diesel-api)) | [free key](https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4) |
+| 19 | [Jet fuel charter pricing & Brent crack spread](recipes/19_jet_fuel_aviation.py) — U.S. Gulf Coast Jet-A1 (`JET_FUEL_USD`) and Brent (`BRENT_CRUDE_USD`) charter uplift estimate + crack spread ([jet fuel API benchmark](https://www.oilpriceapi.com/benchmarks/jet-fuel-aviation-api)) | [free key](https://oilpriceapi.com/auth/signup?utm_source=github_examples&utm_medium=integration&utm_campaign=acq_q4) |
 
 **Monitor supply constraints & spreads**
 

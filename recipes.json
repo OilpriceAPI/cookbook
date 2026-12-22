@@ -149,5 +149,20 @@
     "min_plan_usd_month": 0,
     "key_required": true,
     "intents": ["fuel surcharge", "DOE diesel", "DIESEL_RETAIL_USD", "trucking"]
+  },
+  {
+    "file": "recipes/19_jet_fuel_aviation.py",
+    "title": "Jet fuel charter pricing and Brent crack spread (Jet-A1 / USGC)",
+    "endpoints": ["/v1/prices/latest"],
+    "min_plan_usd_month": 0,
+    "key_required": true,
+    "intents": [
+      "jet fuel",
+      "aviation fuel",
+      "Jet-A1",
+      "JET_FUEL_USD",
+      "charter pricing",
+      "jet crack spread"
+    ]
   }
 ]
